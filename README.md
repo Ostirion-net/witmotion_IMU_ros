@@ -1,3 +1,38 @@
+# OSTIRION — WitMotion IMU ROS Driver
+
+Maintained by [OSTIRION](https://www.ostirion.net)
+for the OST25 autonomous mobile robot platform.
+
+Based on the original
+[ElettraSciComp ROS driver](https://github.com/ElettraSciComp/witmotion_IMU_ros).
+
+## OSTIRION modifications
+
+### OST-IMU-002 — Controlled serial library dependency
+
+- Replaced the upstream WitMotion serial library submodule
+  with the OSTIRION-maintained fork.
+- Pinned the serial library to an exact Git revision.
+- Incorporated explicit DTR and RTS deassertion upon
+  serial port opening through the modified library.
+
+The modified serial library is available at:
+https://github.com/Ostirion-net/witmotion_IMU_QT
+
+## Configuration management
+
+- Upstream baseline: `d1ab57d`.
+- OSTIRION reference: SNS 34-10-00.
+- Target platform: Ubuntu 24.04 / ROS 2 Jazzy.
+- Operational platform: OST25.
+- Independent functional validation remains pending.
+
+Original licensing and copyright notices are retained.
+
+---
+
+## Original project documentation
+
 # [Witmotion IMU sensor driver for ROS](https://wiki.ros.org/witmotion_ros)
 `witmotion_ros` module implements a ROS 1 wrapper for [Witmotion IMU](https://github.com/ElettraSciComp/witmotion_IMU_QT) driver library. It reads the data from the family of TTL-compatible inertial pose estimation units (IMUs) manufactured by [WitMotion Shenzhen Co.,Ltd](https://www.wit-motion.com) publishing the information in ROS-native way using [`sensor_msgs`](http://wiki.ros.org/sensor_msgs) and [`std_msgs`](http://wiki.ros.org/std_msgs) message definition packages. The module is focused on read-only access, so calibration and bias regulation functions are implemented in the underlying library. Port access model is implemented in monopolistic way acccording to UNIX specification, so only one instance of the module can be executed for the dedicated virtual device.
 
